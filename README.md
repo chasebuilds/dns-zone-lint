@@ -194,6 +194,11 @@ The suite covers every parser feature (including a zone shaped like the RFC 1035
 - **Heuristics.** The trailing-dot check (DZ015) uses a list of TLDs that rarely appear as ordinary labels, so it misses names under TLDs like `.dev` or `.app` on purpose. TTL and SOA timer ranges are conventional advice, not protocol limits.
 - SPF `mx` mechanisms count one lookup each; the separate limit of 10 MX names per `mx` lookup (RFC 7208 4.6.4) is not modeled.
 
+## Related projects
+
+- [tls-lint](https://github.com/chasebuilds/tls-lint): offline X.509 and TLS config linter.
+- [eml-trace](https://github.com/chasebuilds/eml-trace): reads the Authentication-Results these records produce on real messages.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
