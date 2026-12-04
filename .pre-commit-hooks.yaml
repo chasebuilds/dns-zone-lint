@@ -1,0 +1,6 @@
+- id: dns-zone-lint
+  name: dns-zone-lint
+  description: Lint DNS zone files offline
+  entry: dns-zone-lint lint
+  language: python
+  files: '(\.zone|\.db)$'

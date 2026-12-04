@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dns-zone-lint"
+version = "0.1.0"
+description = "Offline DNS zone file and email-auth (SPF, DMARC, DKIM) record linter with its own RFC 1035 parser"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "chasebuilds" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["dns", "zone-file", "bind", "lint", "spf", "dmarc", "dkim", "sarif"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: Name Service (DNS)",
+    "Environment :: Console",
+]
+
+[project.optional-dependencies]
+crosscheck = ["dnspython>=2.6"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+dns-zone-lint = "dnszonelint.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/chasebuilds/dns-zone-lint"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["dnszonelint", "eval"]

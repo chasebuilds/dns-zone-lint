@@ -1,0 +1,46 @@
+; example.com: a demo zone with deliberate mistakes for dns-zone-lint.
+; Synthetic data only: RFC 2606 names and RFC 5737 / RFC 3849 documentation addresses.
+$ORIGIN example.com.
+$TTL 3600
+@       IN SOA  ns1.example.com. hostmaster.example.com. (
+                2026134501 ; serial: month 13 is not a date
+                7200       ; refresh
+                3600       ; retry
+                1209600    ; expire
+                300 )      ; negative-cache TTL
+        IN NS   ns1
+        IN NS   ns2.example.net.
+        IN MX   10 mail
+        IN MX   20 backup-mx
+        IN A    192.0.2.10
+        IN AAAA 2001:db8::10
+        IN TXT  "v=spf1 mx include:_spf.example.net include:spf.mailer.example ptr ?all"
+        IN TXT  "v=spf1 a -all"
+        IN CAA  0 issue "ca.example.net"
+        IN CAA  0 iodef "security@example.com"
+        IN CAA  128 tbs "unknown"
+
+ns1     IN A    192.0.2.1
+mail    IN A    192.0.2.25
+mail    IN A    192.0.2.25
+backup-mx IN CNAME mail
+www     IN CNAME mail.example.com      ; forgot the trailing dot
+shop    IN CNAME example-shop.herokuapp.com.
+docs    IN CNAME example-docs.github.io.
+ftp     300 IN A 192.0.2.30
+ftp     600 IN A 192.0.2.31
+*.dev   IN CNAME dev-cluster.example.net.
+
+; delegation of lab.example.com with one server and no glue
+lab     IN NS   ns.lab
+lab     IN TXT  "occluded: this belongs in the child zone"
+
+_dmarc  IN TXT  "v=DMARC1; p=none; pct=50; rua=mailto:dmarc@example.org"
+sel2048._domainkey IN TXT ( "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2PJbtPjMqlfoZE62PPDouOLsG+e0K5t1sFXmIptv+LxyXfkv+y6Rznisgq/M9Cet9NC4ZRnb9iIGHYSNuE4w5rIT8/puyo2/lCOxy6IGIbCPWWJH0g4hGyLfDPpxMs1qjCLNR3baLLopp3BoIz3T0zVANYzo12GVhUzfEbswu65T+AUpulh4Yp8NxNuJ" "soAgjexsbuaYmy9Vmcvsk/9vu/xTgPpolo2SFFCDq8Ay3mB73V5mfYIVRIkzlUADAv4Y/sLddUhAbNkVhYRNl6+9YcjbXs1XFzAtYRPa/AwRHJt1yKp7T+IUViqV0UCBW/+xu5IVc7GVbIAG52Wzgsa0cwIDAQAB" )
+sel1024._domainkey IN TXT ( "v=DKIM1; k=rsa; t=y; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCfazMSSRtaiLy2mweB7Uj/E3HGi3R9mgSsz5h0peSMSy28GuVlM5keuPvJBEOjXseuS++a/F7YIChiBRxJ/MKcMmB7InQh9H7Ej4htpitdWYTT4Na9rr28wm8/SeAM67UkujWbmAK/d65q/cAWSLqDSYL44sO+O5NeOLrnX6ZqoQIDAQAB" )
+old._domainkey     IN TXT ( "v=DKIM1; k=rsa; p=MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAPp73wOdWk9bt7y4HF2f7lq0ExkFVL+iENcwVbUU/5rkbWKBeIc9oKpQ9ErQVNEM5ZbHj+Wb7apaV7BPM4UehCcCAwEAAQ==" )
+
+legacy  IN SPF  "v=spf1 -all"
+cache   10 IN A 192.0.2.40   ; dnslint: disable=DZ011
+$GENERATE 1-4 host-$ IN A 198.51.100.$
+$INCLUDE includes/office.inc office.example.com.

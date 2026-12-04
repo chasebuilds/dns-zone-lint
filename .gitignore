@@ -1,0 +1,25 @@
+# caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# outputs
+out/
+reports/
+*.sarif
+eval/corpus/
+eval/results.json
+
+# notes
+HANDOFF.md
+task_plan.md
+findings.md
+progress.md
+.env

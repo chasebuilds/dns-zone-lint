@@ -1,0 +1,25 @@
+name: dns-zone-lint
+description: Lint DNS zone files and SPF/DMARC/DKIM records offline, with SARIF output for code scanning.
+branding:
+  icon: check-circle
+  color: orange
+inputs:
+  files:
+    description: Space-separated zone files to lint
+    required: true
+  fail-on:
+    description: error, warning, info or never
+    default: error
+  sarif:
+    description: Path for a SARIF report (empty to skip)
+    default: dns-zone-lint.sarif
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+    - shell: bash
+      if: inputs.sarif != ''
+      run: dns-zone-lint lint ${{ inputs.files }} -f sarif -o "${{ inputs.sarif }}" --fail-on never
+    - shell: bash
+      run: dns-zone-lint lint ${{ inputs.files }} --fail-on "${{ inputs.fail-on }}"
