@@ -199,6 +199,7 @@ The suite covers every parser feature (including a zone shaped like the RFC 1035
 - [tls-lint](https://github.com/chasebuilds/tls-lint): offline X.509 and TLS config linter.
 - [eml-trace](https://github.com/chasebuilds/eml-trace): reads the Authentication-Results these records produce on real messages.
 - [dmarc-lens](https://github.com/chasebuilds/dmarc-lens): reads DMARC aggregate reports to see who sends as your domain and when it is safe to move to reject.
+- [pcap-lite](https://github.com/chasebuilds/pcap-lite): from-scratch PCAP/PCAPNG parser with DNS, beacon and scan triage
 
 ## License
 
